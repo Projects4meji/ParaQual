@@ -1,0 +1,882 @@
+{% extends 'paraqual/base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<!-- FAQ Hero Section -->
+<section class="faq-hero-section">
+    <div class="faq-hero-background">
+        <div class="faq-hero-overlay"></div>
+        <div class="faq-floating-elements">
+            <div class="faq-floating-circle circle-1"></div>
+            <div class="faq-floating-circle circle-2"></div>
+            <div class="faq-floating-circle circle-3"></div>
+            <div class="faq-floating-circle circle-4"></div>
+        </div>
+    </div>
+    <div class="container position-relative">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 text-center">
+                <div class="faq-hero-content">
+                    <h1 class="faq-hero-title">Have questions? Look here</h1>
+                    <div class="faq-search-container">
+                        <div class="faq-search-box">
+                            <i class="fas fa-search faq-search-icon"></i>
+                            <input type="text" id="faqSearch" placeholder="Search questions..." class="faq-search-input">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-main-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="faq-accordion-container">
+                    <div class="accordion faq-accordion" id="faqAccordion">
+                        {% for faq in faqs %}
+                        <div class="faq-accordion-item" data-question="{{ faq.question|lower }}">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button faq-accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ forloop.counter }}" aria-expanded="false" aria-controls="faq{{ forloop.counter }}">
+                                    <div class="faq-question-content">
+                                        <div class="faq-question-icon">
+                                            <i class="fas fa-question-circle"></i>
+                                        </div>
+                                        <span class="faq-question-text">{{ faq.question }}</span>
+                                    </div>
+                                    <div class="faq-arrow-icon">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div id="faq{{ forloop.counter }}" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body faq-accordion-body">
+                                    <div class="faq-answer-content">
+                                        <div class="faq-answer-icon">
+                                            <i class="fas fa-lightbulb"></i>
+                                        </div>
+                                        <div class="faq-answer-text">
+                                            {{ faq.answer }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact CTA Section removed as requested -->
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* FAQ Hero Section */
+    .faq-hero-section {
+        position: relative;
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+    .faq-hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background:
+            radial-gradient(1200px 600px at 120% -10%, rgba(255,255,255,0.12), transparent 60%),
+            radial-gradient(800px 500px at -10% 110%, rgba(255,255,255,0.08), transparent 50%),
+            linear-gradient(135deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+        z-index: 1;
+    }
+
+    .faq-hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.10));
+        z-index: 2;
+    }
+
+    .faq-floating-elements {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 3;
+        pointer-events: none;
+    }
+
+    .faq-floating-circle {
+        position: absolute;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+        animation: faqFloat 20s ease-in-out infinite;
+        filter: blur(0.2px);
+    }
+
+    .faq-floating-circle.circle-1 {
+        width: 80px;
+        height: 80px;
+        top: 20%;
+        left: 10%;
+        animation-delay: 0s;
+    }
+
+    .faq-floating-circle.circle-2 {
+        width: 120px;
+        height: 120px;
+        top: 60%;
+        right: 15%;
+        animation-delay: 5s;
+    }
+
+    .faq-floating-circle.circle-3 {
+        width: 60px;
+        height: 60px;
+        top: 40%;
+        right: 30%;
+        animation-delay: 10s;
+    }
+
+    .faq-floating-circle.circle-4 {
+        width: 100px;
+        height: 100px;
+        bottom: 20%;
+        left: 20%;
+        animation-delay: 15s;
+    }
+
+    @keyframes faqFloat {
+        0%, 100% {
+            transform: translateY(0px) rotate(0deg);
+            opacity: 0.7;
+        }
+        50% {
+            transform: translateY(-20px) rotate(180deg);
+            opacity: 1;
+        }
+    }
+
+    .faq-hero-content {
+        position: relative;
+        z-index: 4;
+        padding: 2rem 0;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+    }
+
+    .faq-hero-title {
+        font-size: 3.5rem;
+        font-weight: 900;
+        line-height: 1.1;
+        color: white;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+        animation: faqSlideUp 1s ease-out;
+        letter-spacing: -0.5px;
+    }
+
+    /* underline removed per request */
+    .faq-hero-title::after { content: none; }
+
+    .faq-hero-subtitle {
+        font-size: 1.3rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 3rem;
+        animation: faqSlideUp 1s ease-out 0.2s both;
+    }
+
+    .faq-search-container {
+        animation: faqSlideUp 1s ease-out 0.4s both;
+    }
+
+    .faq-search-box {
+        position: relative;
+        max-width: 560px;
+        margin: 0 auto;
+    }
+
+    .faq-search-input {
+        width: 100%;
+        padding: 1rem 1rem 1rem 3rem;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+        font-size: 1.05rem;
+        backdrop-filter: blur(12px);
+        transition: all 0.25s ease;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+    }
+
+    .faq-search-input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .faq-search-input:focus {
+        outline: none;
+        border-color: rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.18);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .faq-search-icon {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1.2rem;
+    }
+
+    @keyframes faqSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* FAQ Main Section */
+    .faq-main-section {
+        padding: 5rem 0;
+        background:
+            radial-gradient(1000px 400px at 0% 0%, rgba(76, 29, 149, 0.04), transparent 60%),
+            radial-gradient(900px 360px at 100% 100%, rgba(220, 38, 38, 0.035), transparent 60%),
+            linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        position: relative;
+    }
+
+    /* Appear-on-scroll animations */
+    .faq-animate-up,
+    .faq-animate-left,
+    .faq-animate-right,
+    .faq-animate-zoom {
+        opacity: 0;
+        transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .7s cubic-bezier(.22,1,.36,1);
+        will-change: transform, opacity;
+    }
+
+    .faq-animate-up { transform: translateY(28px); }
+    .faq-animate-left { transform: translateX(-28px); }
+    .faq-animate-right { transform: translateX(28px); }
+    .faq-animate-zoom { transform: scale(.96); }
+
+    .faq-in-view { opacity: 1; transform: none; }
+    .faq-main-section::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(to right, rgba(15,23,42,0.04) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(15,23,42,0.04) 1px, transparent 1px);
+        background-size: 32px 32px;
+        pointer-events: none;
+        mask-image: radial-gradient(100% 60% at 50% 50%, #000, transparent 70%);
+    }
+
+    .faq-accordion-container {
+        background: rgba(255,255,255,0.9);
+        border-radius: 20px;
+        box-shadow: 0 24px 60px rgba(76, 29, 149, 0.08), 0 12px 24px rgba(0,0,0,0.05);
+        overflow: hidden;
+        position: relative;
+        border: 1px solid rgba(76,29,149,0.10);
+        backdrop-filter: blur(6px);
+    }
+
+    .faq-accordion-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+    }
+
+    /* subtle gradient border around the container */
+    .faq-accordion-container::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(76,29,149,0.25), rgba(220,38,38,0.25));
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+
+    /* floating corner accent */
+    .faq-accordion-container .corner-accent {
+        position: absolute;
+        top: -12px;
+        right: -12px;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(76,29,149,0.15), transparent 70%);
+        filter: blur(2px);
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .faq-accordion-item {
+        border: none !important;
+        border-bottom: 1px solid #e7ecf5 !important;
+        transition: transform 0.25s ease, background 0.25s ease;
+        background: white !important;
+        will-change: transform;
+        border-radius: 0;
+    }
+
+    .faq-accordion-item:last-child {
+        border-bottom: none;
+    }
+
+    .faq-accordion-item:hover {
+        background: rgba(76, 29, 149, 0.03);
+        transform: translateY(-1px);
+    }
+
+    .faq-accordion-button {
+        background: #ffffff !important;
+        border: 1px solid #e7ebf3 !important;
+        padding: 1.25rem 1.5rem !important;
+        font-weight: 700 !important;
+        color: #0f172a !important;
+        box-shadow: 0 1px 2px rgba(2, 6, 23, 0.04) !important;
+        position: relative;
+        transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease, background-color .18s ease;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        border-radius: 14px !important;
+        gap: 1rem;
+    }
+
+    /* Specificity bump to ensure overrides win against Bootstrap */
+    .faq-accordion .accordion-button.faq-accordion-button {
+        background: #ffffff !important;
+        border: 1px solid #e7ebf3 !important;
+        color: #0f172a !important;
+        border-radius: 14px !important;
+        box-shadow: 0 1px 2px rgba(2, 6, 23, 0.04) !important;
+    }
+    .faq-accordion .accordion-button.faq-accordion-button:hover {
+        background: #fbfcfe !important;
+        border-color: #d7ddea !important;
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.06) !important;
+        transform: translateY(-1px);
+    }
+    .faq-accordion .accordion-button.faq-accordion-button:not(.collapsed) {
+        background: #f7faff !important;
+        color: #0f172a !important;
+        border-color: #cfd8eb !important;
+        box-shadow: 0 10px 26px rgba(2, 6, 23, 0.06) !important;
+    }
+
+    /* Hide Bootstrap default chevron only inside FAQ accordion */
+    .faq-accordion .accordion-button::after { display: none !important; }
+
+    /* Hide Bootstrap's default arrow */
+    .faq-accordion-button::after {
+        display: none !important;
+    }
+
+    .faq-accordion-button:hover {
+        background: #fbfcfe !important;
+        border-color: #d7ddea !important;
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.06) !important;
+        transform: translateY(-1px);
+    }
+
+    .faq-accordion-button:not(.collapsed) {
+        background: #f7faff !important;
+        color: #0f172a !important;
+        border-color: #cfd8eb !important;
+        box-shadow: 0 10px 26px rgba(2, 6, 23, 0.06) !important;
+    }
+
+    /* removed numbering per request */
+
+    .faq-accordion-button:focus {
+        box-shadow: 0 0 0 0.25rem rgba(76, 29, 149, 0.25) !important;
+        outline: none !important;
+        transform: translateY(-1px);
+    }
+
+    .faq-question-content {
+        display: flex;
+        align-items: center;
+        flex: 1;
+    }
+
+    .faq-question-icon {
+        width: 40px;
+        height: 40px;
+        background: rgba(76, 29, 149, 0.12);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        transition: all 0.25s ease;
+    }
+
+    .faq-accordion-button:not(.collapsed) .faq-question-icon {
+        background: #eaf1fb;
+    }
+
+    .faq-question-icon i {
+        color: var(--paraqual-purple, #4c1d95);
+        font-size: 1.15rem;
+        transition: all 0.25s ease;
+    }
+
+    .faq-accordion-button:not(.collapsed) .faq-question-icon i {
+        color: white;
+    }
+
+    /* subtle left accent when expanded (Habito-inspired accent, minimal) */
+    .faq-accordion-button:not(.collapsed)::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(180deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+        border-top-left-radius: 16px;
+        border-bottom-left-radius: 16px;
+        opacity: 0.9;
+    }
+
+    .faq-question-text {
+        font-size: 1.125rem;
+        font-weight: 700;
+        line-height: 1.35;
+        letter-spacing: .1px;
+    }
+
+    .faq-arrow-icon {
+        width: 40px;
+        height: 40px;
+        background: #eef3fa;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.25s ease, background 0.25s ease;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* CSS Arrow fallback */
+    .faq-arrow-icon::after {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border: solid #1f2937;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+        transition: all 0.25s ease;
+        position: absolute;
+        z-index: 4;
+    }
+
+    .faq-accordion-button:not(.collapsed) .faq-arrow-icon {
+        background: #e6edf7;
+        transform: rotate(180deg);
+    }
+
+    .faq-accordion-button:not(.collapsed) .faq-arrow-icon::after {
+        border-top-color: white;
+    }
+
+    .faq-arrow-icon i {
+        display: none !important;
+    }
+
+    .faq-accordion-button:not(.collapsed) .faq-arrow-icon i {
+        color: white;
+    }
+
+    .faq-accordion-body {
+        padding: 1.25rem 1.5rem 1.5rem 1.5rem !important;
+        background: #ffffff !important;
+        border: 1px solid #eef2f7 !important;
+        border-top: none !important;
+        border-radius: 0 0 14px 14px !important;
+    }
+
+    /* smoother expand/collapse animation (Bootstrap-compatible) */
+    .faq-accordion .accordion-collapse {
+        overflow: hidden;
+        will-change: height;
+    }
+    .faq-accordion .collapsing {
+        overflow: hidden;
+        transition: height .32s cubic-bezier(.22,1,.36,1);
+    }
+
+    /* focus-visible accessibility */
+    .faq-accordion-button:focus-visible {
+        outline: 0 !important;
+        box-shadow: 0 0 0 3px rgba(76, 29, 149, 0.25), 0 0 0 1px #fff inset !important;
+    }
+
+    /* reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+        .faq-accordion-button,
+        .accordion-collapse,
+        .faq-animate-up,
+        .faq-animate-left,
+        .faq-animate-right,
+        .faq-animate-zoom {
+            transition: none !important;
+        }
+    }
+
+    .faq-answer-content {
+        display: flex;
+        align-items: flex-start;
+    }
+
+    .faq-answer-icon {
+        width: 30px;
+        height: 30px;
+        background: linear-gradient(135deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        margin-top: 0.5rem;
+        flex-shrink: 0;
+        box-shadow: 0 6px 16px rgba(76, 29, 149, 0.2);
+    }
+
+    .faq-answer-icon i {
+        color: white;
+        font-size: 0.9rem;
+    }
+
+    .faq-answer-text {
+        color: #475569;
+        font-size: 1.075rem;
+        line-height: 1.8;
+        flex: 1;
+    }
+
+    /* FAQ CTA Section */
+    .faq-cta-section {
+        position: relative;
+        padding: 5rem 0;
+        overflow: hidden;
+    }
+
+    .faq-cta-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+        z-index: 1;
+    }
+
+    .faq-cta-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.2);
+        z-index: 2;
+    }
+
+    .faq-cta-pattern {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                          radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        z-index: 3;
+    }
+
+    .faq-cta-content {
+        position: relative;
+        z-index: 4;
+        text-align: center;
+    }
+
+    .faq-cta-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        backdrop-filter: blur(10px);
+        animation: faqPulse 2.2s ease-in-out infinite;
+    }
+
+    .faq-cta-icon i {
+        color: white;
+        font-size: 2rem;
+    }
+
+    @keyframes faqPulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+    }
+
+    .faq-cta-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .faq-cta-subtitle {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 3rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .faq-cta-buttons {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .faq-cta-btn-primary {
+        background: white;
+        color: var(--paraqual-purple, #4c1d95);
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .faq-cta-btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        color: var(--paraqual-purple, #4c1d95);
+    }
+
+    .faq-cta-btn-secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        backdrop-filter: blur(10px);
+    }
+
+    .faq-cta-btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.6);
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    /* Responsive Design */
+    @media (min-width: 992px) {
+        .faq-hero-content { text-align: center; margin-left: auto; margin-right: auto; }
+        .faq-hero-title::after { margin-left: auto; margin-right: auto; }
+    }
+
+    @media (max-width: 992px) {
+        .faq-hero-content { max-width: 860px; }
+    }
+
+    @media (max-width: 768px) {
+        .faq-hero-title {
+            font-size: 2.5rem;
+        }
+        
+        .faq-hero-subtitle {
+            font-size: 1.1rem;
+        }
+        
+        .faq-accordion-button {
+            padding: 1.5rem;
+        }
+        
+        .faq-question-text {
+            font-size: 1.1rem;
+        }
+        
+        .faq-cta-title {
+            font-size: 2rem;
+        }
+        
+        .faq-cta-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .faq-cta-btn-primary,
+        .faq-cta-btn-secondary {
+            width: 100%;
+            max-width: 300px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .faq-hero-title {
+            font-size: 2rem;
+        }
+        
+        .faq-accordion-button {
+            padding: 1rem;
+        }
+        
+        .faq-question-content {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .faq-question-icon {
+            margin-right: 0;
+            margin-bottom: 0.5rem;
+        }
+        
+        .faq-answer-content {
+            flex-direction: column;
+        }
+        
+        .faq-answer-icon {
+            margin-right: 0;
+            margin-bottom: 0.5rem;
+            align-self: flex-start;
+        }
+
+        .faq-accordion-container { border-radius: 16px; }
+        .faq-accordion-body { padding: 1rem 1.25rem 1.5rem 1.25rem !important; }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // FAQ Search Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('faqSearch');
+        const faqItems = document.querySelectorAll('.faq-accordion-item');
+        
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question-text').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer-text').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    item.style.animation = 'faqSlideUp 0.3s ease-out';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // Appear-on-scroll IntersectionObserver for FAQ elements
+    (function() {
+        const options = { threshold: 0.15, rootMargin: '0px 0px -10% 0px' };
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('faq-in-view');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, options);
+
+        function armAnimations() {
+            // Hero
+            const heroTitle = document.querySelector('.faq-hero-title');
+            const heroSubtitle = document.querySelector('.faq-hero-subtitle');
+            const heroSearch = document.querySelector('.faq-search-container');
+            [heroTitle, heroSubtitle, heroSearch].forEach((el, idx) => {
+                if (!el) return;
+                el.classList.add('faq-animate-up');
+                el.style.transitionDelay = (idx * 0.08) + 's';
+                observer.observe(el);
+            });
+
+            // Accordion items
+            const items = document.querySelectorAll('.faq-accordion-item');
+            items.forEach((item, i) => {
+                item.classList.add('faq-animate-up');
+                item.style.transitionDelay = Math.min(i * 0.05, 0.4) + 's';
+                observer.observe(item);
+            });
+
+            // Container
+            const container = document.querySelector('.faq-accordion-container');
+            if (container) {
+                container.classList.add('faq-animate-zoom');
+                container.style.transitionDelay = '0.05s';
+                observer.observe(container);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', armAnimations);
+        } else {
+            armAnimations();
+        }
+    })();
+</script>
+{% endblock %}

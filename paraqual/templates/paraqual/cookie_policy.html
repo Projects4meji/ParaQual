@@ -1,0 +1,481 @@
+{% extends 'paraqual/base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<!-- Cookie Policy Hero Section -->
+<section class="cookie-hero-section">
+    <div class="cookie-hero-background">
+        <div class="cookie-hero-overlay"></div>
+        <div class="cookie-floating-elements">
+            <div class="cookie-floating-shape shape-1"></div>
+            <div class="cookie-floating-shape shape-2"></div>
+            <div class="cookie-floating-shape shape-3"></div>
+            <div class="cookie-floating-shape shape-4"></div>
+        </div>
+    </div>
+    <div class="container position-relative">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 text-center">
+                <div class="cookie-hero-content">
+                    <div class="cookie-hero-icon">
+                        <i class="fas fa-cookie-bite"></i>
+                    </div>
+                    <h1 class="cookie-hero-title">Cookie Policy</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cookie Policy Content Section -->
+<section class="cookie-content-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="cookie-content-container">
+                    <!-- Introduction -->
+                    <div class="cookie-section">
+                        <div class="cookie-section-content">
+                            <h2 class="cookie-intro-title">Cookie Policy for www.paraqual.co.uk</h2>
+                            <div class="cookie-effective-date">
+                                <span class="effective-date-text">Effective Date: 27 Jan 2023</span>
+                            </div>
+                            <p>Our website, www.paraqual.co.uk, uses cookies to improve your browsing experience and to personalize the content and advertising that you see. This policy explains what cookies are, how we use them, and how you can control them.</p>
+                        </div>
+                    </div>
+
+                    <!-- What are cookies -->
+                    <div class="cookie-section">
+                        <div class="cookie-section-header">
+                            <div class="cookie-section-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <h2 class="cookie-section-title">What are cookies?</h2>
+                        </div>
+                        <div class="cookie-section-content">
+                            <p>Cookies are small text files that are placed on your device by websites that you visit. They are widely used in order to make websites work, or work more efficiently, as well as to provide information to the owners of the site.</p>
+                        </div>
+                    </div>
+
+                    <!-- How do we use cookies -->
+                    <div class="cookie-section">
+                        <div class="cookie-section-header">
+                            <div class="cookie-section-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h2 class="cookie-section-title">How do we use cookies?</h2>
+                        </div>
+                        <div class="cookie-section-content">
+                            <p>We use cookies to personalize the content and advertising that you see on our website. We also use cookies to analyze how our website is being used and to improve your browsing experience.</p>
+                        </div>
+                    </div>
+
+                    <!-- Third-Party Cookies -->
+                    <div class="cookie-section">
+                        <div class="cookie-section-header">
+                            <div class="cookie-section-icon">
+                                <i class="fas fa-share-alt"></i>
+                            </div>
+                            <h2 class="cookie-section-title">Third-Party Cookies</h2>
+                        </div>
+                        <div class="cookie-section-content">
+                            <p>We may also use third-party cookies to track the performance of our advertising and to personalize the advertising that you see.</p>
+                        </div>
+                    </div>
+
+                    <!-- How can you control cookies -->
+                    <div class="cookie-section">
+                        <div class="cookie-section-header">
+                            <div class="cookie-section-icon">
+                                <i class="fas fa-sliders-h"></i>
+                            </div>
+                            <h2 class="cookie-section-title">How can you control cookies?</h2>
+                        </div>
+                        <div class="cookie-section-content">
+                            <p>You can control and/or delete cookies as you wish. You can delete all cookies that are already on your device and you can set most browsers to prevent them from being placed. If you do this, however, you may have to manually adjust some preferences every time you visit a site and some services and functionalities may not work.</p>
+                        </div>
+                    </div>
+
+                    <!-- Changes to our Cookie Policy -->
+                    <div class="cookie-section">
+                        <div class="cookie-section-header">
+                            <div class="cookie-section-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <h2 class="cookie-section-title">Changes to our Cookie Policy</h2>
+                        </div>
+                        <div class="cookie-section-content">
+                            <p>We may update this Cookie Policy from time to time to reflect, for example, changes to the cookies we use or for other operational, legal or regulatory reasons.</p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Us -->
+                    <div class="cookie-section">
+                        <div class="cookie-section-header">
+                            <div class="cookie-section-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h2 class="cookie-section-title">Contact Us</h2>
+                        </div>
+                        <div class="cookie-section-content">
+                            <p>If you have any questions about our Cookie Policy, please contact us at <a href="mailto:info@paraqual.co.uk">info@paraqual.co.uk</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Consent Statement -->
+                    <div class="cookie-consent-section">
+                        <div class="cookie-consent-content">
+                            <i class="fas fa-check-circle"></i>
+                            <p>By using our website, you consent to our use of cookies in accordance with this policy</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Cookie Policy Hero Section */
+    .cookie-hero-section {
+        position: relative;
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .cookie-hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+        z-index: 1;
+    }
+
+    .cookie-hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        z-index: 2;
+    }
+
+    .cookie-floating-elements {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 3;
+        pointer-events: none;
+    }
+
+    .cookie-floating-shape {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        animation: cookieFloat 25s ease-in-out infinite;
+    }
+
+    .cookie-floating-shape.shape-1 {
+        width: 100px;
+        height: 100px;
+        top: 20%;
+        left: 10%;
+        animation-delay: 0s;
+    }
+
+    .cookie-floating-shape.shape-2 {
+        width: 150px;
+        height: 150px;
+        top: 60%;
+        right: 15%;
+        animation-delay: 8s;
+    }
+
+    .cookie-floating-shape.shape-3 {
+        width: 80px;
+        height: 80px;
+        top: 40%;
+        right: 30%;
+        animation-delay: 16s;
+    }
+
+    .cookie-floating-shape.shape-4 {
+        width: 120px;
+        height: 120px;
+        bottom: 20%;
+        left: 20%;
+        animation-delay: 24s;
+    }
+
+    @keyframes cookieFloat {
+        0%, 100% {
+            transform: translateY(0px) rotate(0deg);
+            opacity: 0.7;
+        }
+        50% {
+            transform: translateY(-30px) rotate(180deg);
+            opacity: 1;
+        }
+    }
+
+    .cookie-hero-content {
+        position: relative;
+        z-index: 4;
+        padding: 2rem 0;
+        text-align: center;
+    }
+
+    .cookie-hero-icon {
+        width: 100px;
+        height: 100px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        backdrop-filter: blur(10px);
+        animation: cookiePulse 3s ease-in-out infinite;
+    }
+
+    .cookie-hero-icon i {
+        color: white;
+        font-size: 3rem;
+    }
+
+    @keyframes cookiePulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+    }
+
+    .cookie-hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        animation: cookieSlideUp 1s ease-out;
+    }
+
+    @keyframes cookieSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Cookie Content Section */
+    .cookie-content-section {
+        padding: 5rem 0;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        position: relative;
+    }
+
+    .cookie-content-container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        position: relative;
+    }
+
+    .cookie-content-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+    }
+
+    .cookie-section {
+        padding: 3rem;
+        border-bottom: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+    }
+
+    .cookie-section:last-child {
+        border-bottom: none;
+    }
+
+    .cookie-section:hover {
+        background: rgba(76, 29, 149, 0.02);
+    }
+
+    .cookie-section-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .cookie-section-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    .cookie-section-icon i {
+        color: white;
+        font-size: 1.5rem;
+    }
+
+    .cookie-section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--paraqual-purple, #4c1d95);
+        margin: 0;
+    }
+
+    .cookie-section-content {
+        color: #64748b;
+        font-size: 1.1rem;
+        line-height: 1.7;
+    }
+
+    .cookie-section-content p {
+        margin-bottom: 1.5rem;
+    }
+
+    .cookie-intro-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--paraqual-purple, #4c1d95);
+        margin-bottom: 1rem;
+        text-align: center;
+        border-bottom: 3px solid var(--paraqual-red, #dc2626);
+        padding-bottom: 1rem;
+        display: inline-block;
+        width: 100%;
+    }
+
+    .cookie-effective-date {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .effective-date-text {
+        background: linear-gradient(135deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+        color: white;
+        padding: 0.5rem 1.5rem;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 1rem;
+        display: inline-block;
+    }
+
+    .cookie-section-content a {
+        color: var(--paraqual-purple, #4c1d95);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .cookie-section-content a:hover {
+        color: var(--paraqual-red, #dc2626);
+        text-decoration: underline;
+    }
+
+    .cookie-consent-section {
+        background: linear-gradient(135deg, rgba(76, 29, 149, 0.1), rgba(220, 38, 38, 0.1));
+        margin: 3rem;
+        padding: 2rem;
+        border-radius: 20px;
+        text-align: center;
+        border: 2px solid rgba(76, 29, 149, 0.2);
+    }
+
+    .cookie-consent-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .cookie-consent-content i {
+        color: var(--paraqual-purple, #4c1d95);
+        font-size: 2rem;
+    }
+
+    .cookie-consent-content p {
+        color: #64748b;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .cookie-hero-title {
+            font-size: 2.5rem;
+        }
+        
+        .cookie-section {
+            padding: 2rem;
+        }
+        
+        .cookie-section-title {
+            font-size: 1.5rem;
+        }
+        
+        .cookie-section-header {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .cookie-section-icon {
+            margin-right: 0;
+            margin-bottom: 1rem;
+        }
+        
+        .cookie-consent-content {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .cookie-hero-title {
+            font-size: 2rem;
+        }
+        
+        .cookie-section {
+            padding: 1.5rem;
+        }
+        
+        .cookie-section-title {
+            font-size: 1.3rem;
+        }
+        
+        .cookie-consent-section {
+            margin: 1.5rem;
+            padding: 1.5rem;
+        }
+    }
+</style>
+{% endblock %}

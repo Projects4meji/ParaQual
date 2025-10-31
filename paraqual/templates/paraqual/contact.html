@@ -1,0 +1,759 @@
+{% extends 'paraqual/base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<!-- Contact Hero Section -->
+<section class="contact-hero-section">
+    <div class="contact-hero-background">
+        <div class="contact-hero-overlay"></div>
+        <div class="contact-floating-elements">
+            <div class="contact-floating-shape shape-1"></div>
+            <div class="contact-floating-shape shape-2"></div>
+            <div class="contact-floating-shape shape-3"></div>
+            <div class="contact-floating-shape shape-4"></div>
+        </div>
+    </div>
+    <div class="container position-relative">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 text-center">
+                <div class="contact-hero-content">
+                    <div class="contact-hero-icon">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <h1 class="contact-hero-title">Get In Touch</h1>
+                    <p class="contact-hero-subtitle">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Main Section -->
+<section class="contact-main-section">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Contact Form -->
+            <div class="col-lg-6">
+                <div class="contact-form-container">
+                    <div class="contact-form-header">
+                        <div class="contact-form-icon">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <h2 class="contact-form-title">Send us a Message</h2>
+                        <p class="contact-form-subtitle">Fill out the form below and we'll get back to you within 24 hours</p>
+                    </div>
+                    <form method="post" class="contact-form">
+                        {% csrf_token %}
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="firstName" class="form-label">First Name *</label>
+                                    <input type="text" class="form-control" id="firstName" name="firstName" placeholder="Enter your first name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="lastName" class="form-label">Last Name *</label>
+                                    <input type="text" class="form-control" id="lastName" name="lastName" placeholder="Enter your last name" required>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email address" required>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="Enter your phone number">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="subject" class="form-label">Subject *</label>
+                                    <select class="form-select" id="subject" name="subject" required>
+                                        <option selected disabled>Choose a subject</option>
+                                        <option value="general">General Inquiry</option>
+                                        <option value="consultation">Consultation</option>
+                                        <option value="support">Support</option>
+                                        <option value="qualification">Qualification Information</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="message" class="form-label">Message *</label>
+                                    <textarea class="form-control" id="message" name="message" rows="5" placeholder="Tell us how we can help you..." required></textarea>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="contact-submit-btn">
+                                    <i class="fas fa-paper-plane me-2"></i>
+                                    Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="col-lg-6">
+                <div class="contact-info-container">
+                    <div class="contact-info-header">
+                        <div class="contact-info-icon">
+                            <i class="fas fa-address-book"></i>
+                        </div>
+                        <h2 class="contact-info-title">Contact Information</h2>
+                        <p class="contact-info-subtitle">Get in touch with us through any of these channels</p>
+                    </div>
+                    
+                    <div class="contact-info-items">
+                        <div class="contact-info-item">
+                            <div class="contact-info-item-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-info-item-content">
+                                <h4>Address</h4>
+                                <p>United Kingdom<br>Professional Quality Services</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-item-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-info-item-content">
+                                <h4>Phone</h4>
+                                <p><a href="tel:+44123456789">+44 (0) 123 456 789</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-item-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-info-item-content">
+                                <h4>Email</h4>
+                                <p><a href="mailto:info@paraqual.co.uk">info@paraqual.co.uk</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-item-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-info-item-content">
+                                <h4>Business Hours</h4>
+                                <p>
+                                    Monday - Friday: 9:00 AM - 6:00 PM<br>
+                                    Saturday: 10:00 AM - 4:00 PM<br>
+                                    Sunday: Closed
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Map -->
+                    <div class="contact-image-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2485.2769234567!2d-0.9745!3d51.4589!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48769b15f5e5a5a5%3A0x0!2s40%20Caversham%20Road%2C%20Reading%2C%20England%2C%20RG1%207EB!5e0!3m2!1sen!2suk!4v1234567890" 
+                            class="contact-map" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="ParaQual Location Map">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact CTA Section -->
+<section class="contact-cta-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <div class="contact-cta-content">
+                    <div class="contact-cta-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h2 class="contact-cta-title">Need Immediate Assistance?</h2>
+                    <p class="contact-cta-subtitle">Our team is here to help you with any questions about our qualifications and services</p>
+                    <div class="contact-cta-buttons">
+                        <a href="tel:+44123456789" class="contact-cta-btn-primary">
+                            <i class="fas fa-phone me-2"></i>
+                            Call Now
+                        </a>
+                        <a href="mailto:info@paraqual.co.uk" class="contact-cta-btn-secondary">
+                            <i class="fas fa-envelope me-2"></i>
+                            Email Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Contact Hero Section */
+    .contact-hero-section {
+        position: relative;
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .contact-hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+        z-index: 1;
+    }
+
+    .contact-hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        z-index: 2;
+    }
+
+    .contact-floating-elements {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 3;
+        pointer-events: none;
+    }
+
+    .contact-floating-shape {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        animation: contactFloat 25s ease-in-out infinite;
+    }
+
+    .contact-floating-shape.shape-1 {
+        width: 100px;
+        height: 100px;
+        top: 20%;
+        left: 10%;
+        animation-delay: 0s;
+    }
+
+    .contact-floating-shape.shape-2 {
+        width: 150px;
+        height: 150px;
+        top: 60%;
+        right: 15%;
+        animation-delay: 8s;
+    }
+
+    .contact-floating-shape.shape-3 {
+        width: 80px;
+        height: 80px;
+        top: 40%;
+        right: 30%;
+        animation-delay: 16s;
+    }
+
+    .contact-floating-shape.shape-4 {
+        width: 120px;
+        height: 120px;
+        bottom: 20%;
+        left: 20%;
+        animation-delay: 24s;
+    }
+
+    @keyframes contactFloat {
+        0%, 100% {
+            transform: translateY(0px) rotate(0deg);
+            opacity: 0.7;
+        }
+        50% {
+            transform: translateY(-30px) rotate(180deg);
+            opacity: 1;
+        }
+    }
+
+    .contact-hero-content {
+        position: relative;
+        z-index: 4;
+        padding: 2rem 0;
+        text-align: center;
+    }
+
+    .contact-hero-icon {
+        width: 100px;
+        height: 100px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        backdrop-filter: blur(10px);
+        animation: contactPulse 3s ease-in-out infinite;
+    }
+
+    .contact-hero-icon i {
+        color: white;
+        font-size: 3rem;
+    }
+
+    @keyframes contactPulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+    }
+
+    .contact-hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        animation: contactSlideUp 1s ease-out;
+    }
+
+    .contact-hero-subtitle {
+        font-size: 1.3rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 2rem;
+        animation: contactSlideUp 1s ease-out 0.2s both;
+    }
+
+    @keyframes contactSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Contact Main Section */
+    .contact-main-section {
+        padding: 5rem 0;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    }
+
+    .contact-form-container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        padding: 3rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-form-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+    }
+
+    .contact-form-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .contact-form-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+    }
+
+    .contact-form-icon i {
+        color: white;
+        font-size: 2rem;
+    }
+
+    .contact-form-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--paraqual-purple, #4c1d95);
+        margin-bottom: 1rem;
+    }
+
+    .contact-form-subtitle {
+        color: #64748b;
+        font-size: 1.1rem;
+        margin: 0;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: var(--paraqual-purple, #4c1d95);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .form-control, .form-select {
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 0.8rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #f8fafc;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--paraqual-purple, #4c1d95);
+        box-shadow: 0 0 0 0.2rem rgba(76, 29, 149, 0.25);
+        background: white;
+    }
+
+    .contact-submit-btn {
+        background: linear-gradient(135deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        width: 100%;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .contact-submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(76, 29, 149, 0.3);
+    }
+
+    .contact-info-container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        padding: 3rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-info-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+    }
+
+    .contact-info-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .contact-info-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+    }
+
+    .contact-info-icon i {
+        color: white;
+        font-size: 2rem;
+    }
+
+    .contact-info-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--paraqual-purple, #4c1d95);
+        margin-bottom: 1rem;
+    }
+
+    .contact-info-subtitle {
+        color: #64748b;
+        font-size: 1.1rem;
+        margin: 0;
+    }
+
+    .contact-info-items {
+        margin-bottom: 3rem;
+    }
+
+    .contact-info-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: rgba(76, 29, 149, 0.02);
+        border-radius: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .contact-info-item:hover {
+        background: rgba(76, 29, 149, 0.05);
+        transform: translateX(5px);
+    }
+
+    .contact-info-item-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    .contact-info-item-icon i {
+        color: white;
+        font-size: 1.2rem;
+    }
+
+    .contact-info-item-content h4 {
+        color: var(--paraqual-purple, #4c1d95);
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-info-item-content p {
+        color: #64748b;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .contact-info-item-content a {
+        color: var(--paraqual-purple, #4c1d95);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .contact-info-item-content a:hover {
+        color: var(--paraqual-red, #dc2626);
+        text-decoration: underline;
+    }
+
+    .contact-image-container {
+        text-align: center;
+    }
+
+    .contact-map {
+        width: 100%;
+        height: 300px;
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Contact CTA Section */
+    .contact-cta-section {
+        padding: 5rem 0;
+        background: linear-gradient(135deg, var(--paraqual-purple, #4c1d95), var(--paraqual-red, #dc2626));
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-cta-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="60" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        opacity: 0.3;
+    }
+
+    .contact-cta-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+    }
+
+    .contact-cta-icon {
+        width: 100px;
+        height: 100px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        backdrop-filter: blur(10px);
+        animation: contactCtaPulse 3s ease-in-out infinite;
+    }
+
+    .contact-cta-icon i {
+        color: white;
+        font-size: 3rem;
+    }
+
+    @keyframes contactCtaPulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+    }
+
+    .contact-cta-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .contact-cta-subtitle {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 3rem;
+    }
+
+    .contact-cta-buttons {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .contact-cta-btn-primary, .contact-cta-btn-secondary {
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .contact-cta-btn-primary {
+        background: white;
+        color: var(--paraqual-purple, #4c1d95);
+        border: 2px solid white;
+    }
+
+    .contact-cta-btn-primary:hover {
+        background: transparent;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+    }
+
+    .contact-cta-btn-secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+    }
+
+    .contact-cta-btn-secondary:hover {
+        background: white;
+        color: var(--paraqual-purple, #4c1d95);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .contact-hero-title {
+            font-size: 2.5rem;
+        }
+        
+        .contact-hero-subtitle {
+            font-size: 1.1rem;
+        }
+        
+        .contact-form-container,
+        .contact-info-container {
+            padding: 2rem;
+        }
+        
+        .contact-form-title,
+        .contact-info-title {
+            font-size: 1.8rem;
+        }
+        
+        .contact-map {
+            height: 250px;
+        }
+        
+        .contact-cta-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .contact-cta-btn-primary,
+        .contact-cta-btn-secondary {
+            width: 100%;
+            max-width: 300px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .contact-hero-title {
+            font-size: 2rem;
+        }
+        
+        .contact-form-container,
+        .contact-info-container {
+            padding: 1.5rem;
+        }
+        
+        .contact-form-title,
+        .contact-info-title {
+            font-size: 1.5rem;
+        }
+        
+        .contact-map {
+            height: 200px;
+        }
+        
+        .contact-cta-title {
+            font-size: 2rem;
+        }
+    }
+</style>
+{% endblock %}
